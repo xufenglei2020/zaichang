@@ -1,5 +1,4 @@
 ---
-import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import '../styles/global.css';
 import { site } from '../site.config';
 import { withBase } from '../lib/paths';
@@ -55,7 +54,7 @@ if (!ogImage) {
     <a class="skip" href="#content">{site.skipToContent}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href={withBase('/')}>{home ? site.author : site.title}</a>
+        <a class="wordmark" href={withBase('/')}>{site.author}</a>
         <nav class="nav" aria-label="栏目">
           {
             home ? (
@@ -81,8 +80,8 @@ if (!ogImage) {
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span class="seal" aria-hidden="true">行走<br />观照</span>
-        <span>{site.title}{home && <small>地图为示意，不代表对边界的任何立场</small>}</span>
+        <span>{site.title}</span>
+        {home && <span>地图为示意，不代表对边界的任何立场</span>}
       </div>
     </footer>
   </body>

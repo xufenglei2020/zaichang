@@ -1,14 +1,13 @@
 :root {
   color-scheme: light;
-  --paper: #fbfcfa;
-  --ink: #26343f;
-  --ink-faint: #5b6d77;
-  --cinnabar: #a8352b;
-  --rule: #cfdadb;
-  --dusk: #35506a;
-  --measure: 38rem;
+  --paper: #fff;
+  --ink: #111;
+  --ink-faint: #666;
+  --lamp: #ffc21a;
+  --rule: #e2e2e0;
+  --measure: 40rem;
   --page: 48rem;
-  --font-serif: "LXGW WenKai", "Kaiti SC", KaiTi, STKaiti, "Songti SC", serif;
+  --font: "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -36,7 +35,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.9;
   font-weight: 400;
@@ -44,7 +43,7 @@ body {
 }
 
 ::selection {
-  background: #f0d6c6;
+  background: #ffe9a8;
   color: var(--ink);
 }
 
@@ -56,8 +55,8 @@ a {
 }
 
 a:hover {
-  color: var(--cinnabar);
-  text-decoration-color: var(--cinnabar);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 img {
@@ -99,24 +98,22 @@ img {
 }
 
 .wordmark {
-  font-family: var(--font-serif);
+  font-family: var(--font);
   font-size: 1.2rem;
-  letter-spacing: 0.06em;
   text-decoration: none;
   color: var(--ink);
 }
 
 .wordmark:hover {
-  color: var(--cinnabar);
+  color: var(--ink-faint);
 }
 
 .nav {
   display: flex;
   gap: 1.25rem;
   margin-left: auto;
-  font-family: var(--font-serif);
+  font-family: var(--font);
   font-size: 1rem;
-  letter-spacing: 0.06em;
   font-weight: 400;
 }
 
@@ -130,7 +127,7 @@ img {
 
 .nav a:hover,
 .nav a[aria-current="page"] {
-  color: var(--cinnabar);
+  color: var(--ink);
 }
 
 .site-main {
@@ -140,9 +137,8 @@ img {
 
 .site-footer {
   padding: 1.5rem 0 2.5rem;
-  font-family: var(--font-serif);
+  font-family: var(--font);
   font-size: 0.9rem;
-  letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
 
@@ -157,21 +153,18 @@ img {
 .masthead h1 {
   margin: 0;
   font-size: clamp(1.7rem, 4vw, 2.15rem);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-weight: 600;
   line-height: 1.2;
 }
 
 .masthead-compact h1 {
   font-size: 1.35rem;
-  letter-spacing: 0.14em;
 }
 
 .masthead .subtitle {
   margin: 0.7rem 0 0;
   color: var(--ink-faint);
   font-size: 0.92rem;
-  letter-spacing: 0.04em;
   max-width: 28rem;
   line-height: 1.65;
 }
@@ -199,10 +192,9 @@ img {
 
 .year-label {
   margin: 0 0 0.2rem;
-  font-family: var(--font-serif);
+  font-family: var(--font);
   font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  color: var(--cinnabar);
+  color: var(--ink-faint);
   font-weight: 400;
 }
 
@@ -234,7 +226,7 @@ img {
   height: 5rem;
   flex-shrink: 0;
   object-fit: cover;
-  background: #dfe8e8;
+  background: #f1f1ef;
 }
 
 .entry-body {
@@ -244,25 +236,23 @@ img {
 
 .entry-meta {
   font-size: 0.875rem;
-  letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
 
 .entry-meta time {
-  color: var(--cinnabar);
+  color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
 }
 
 .entry h2 {
   margin: 0.12rem 0 0;
   font-size: 1.02rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.01em;
 }
 
 .entry:hover h2 {
-  color: var(--cinnabar);
+  color: var(--ink-faint);
 }
 
 .excerpt {
@@ -301,8 +291,7 @@ img {
 .essay-date {
   margin: 0.45rem 0 0;
   font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  color: var(--cinnabar);
+  color: var(--ink-faint);
 }
 
 .essay-trip {
@@ -315,9 +304,8 @@ img {
 .essay h1 {
   margin: 1.6rem 0 0;
   font-size: clamp(1.75rem, 4.4vw, 2.4rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.01em;
 }
 
 .essay-cover {
@@ -353,7 +341,6 @@ img {
 .draft-mark {
   margin: 0 0 0.8rem;
   font-size: 0.875rem;
-  letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
 
@@ -371,7 +358,7 @@ img {
 
 .prose h2,
 .prose h3 {
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   margin: 2.1em 0 0.7em;
 }
@@ -387,7 +374,7 @@ img {
 .prose blockquote {
   margin: 1.6em 0;
   padding: 0 0 0 1rem;
-  border-left: 1px solid var(--cinnabar);
+  border-left: 3px solid var(--lamp);
   color: var(--ink-faint);
   }
 
@@ -414,20 +401,20 @@ img {
 }
 
 .prose a {
-  text-decoration-color: var(--cinnabar);
+  text-decoration-color: var(--ink);
 }
 
 .prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.88em;
-  background: #e9efee;
+  background: #f1f1ef;
   padding: 0.08em 0.28em;
 }
 
 .prose pre {
   overflow: auto;
   padding: 1rem 1.1rem;
-  background: #e9efee;
+  background: #f1f1ef;
   margin: 0 0 1.35em;
 }
 
@@ -456,15 +443,13 @@ img {
 .about-kicker {
   margin: 0 0 0.55rem;
   font-size: 0.875rem;
-  letter-spacing: 0.06em;
-  color: var(--cinnabar);
+  color: var(--ink-faint);
 }
 
 .about h1 {
   margin: 0 0 2rem;
   font-size: clamp(1.75rem, 4.4vw, 2.4rem);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -475,8 +460,7 @@ img {
 .about h2 {
   margin: 0 0 1.6rem;
   font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -528,22 +512,7 @@ img {
 
 .site-footer .wrap {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.site-footer small {
-  display: block;
-  font-size: 0.875rem;
-}
-
-.seal {
-  flex: none;
-  padding: 0.3rem 0.35rem;
-  border-radius: 3px;
-  background: var(--cinnabar);
-  color: #fdf6ee;
-  font-size: 1rem;
-  line-height: 1.15;
-  letter-spacing: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
 }

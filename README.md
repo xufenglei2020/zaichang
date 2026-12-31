@@ -43,4 +43,4 @@ public/.nojekyll 会随构建进入 docs/，避免 Jekyll 吃掉下划线目录�
 
 点亮的国家写在 src/data/footprints.json：键是两位国家代码，cities、note、essays 都可以不写。加一个键，地图上就多亮一盏灯。
 地图轮廓在 src/data/world.json（Natural Earth 1:110m，公有领域）。首页版式在 src/pages/index.astro 和 src/styles/home.css。
-字体是霞鹜文楷（LXGW WenKai，OFL 许可）。
+字体用系统自带的无衬线中文字体，不加载网络字体。

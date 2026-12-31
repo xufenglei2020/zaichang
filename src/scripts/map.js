@@ -20,12 +20,7 @@ let view = '全球';
 let box = WORLD.views[view];
 let raf;
 
-const defs = make('defs', {}, svg);
-const glow = make('radialGradient', { id: 'glow' }, defs);
-make('stop', { offset: 0, 'stop-color': '#ffeebb', 'stop-opacity': 0.6 }, glow);
-make('stop', { offset: 1, 'stop-color': '#ffeebb', 'stop-opacity': 0 }, glow);
 const land = make('g', {}, svg);
-const halo = make('g', { class: 'halo' }, svg);
 const top = make('g', {}, svg);
 const dots = make('g', {}, svg);
 const parts = {};
@@ -40,15 +35,13 @@ for (const code of WORLD.small) {
   register(code, make('circle', { class: 'dot', cx: WORLD.cen[code][0], cy: WORLD.cen[code][1], r: 0 }, dots));
 }
 
-// 小国的圆点和光晕保持固定的屏幕大小
+// 小国的圆点保持固定的屏幕大小
 function size() {
   svg.setAttribute('viewBox', box.join(' '));
   const s = Math.max(box[2] / svg.clientWidth, box[3] / svg.clientHeight);
   for (const e of dots.children) {
     e.setAttribute('r', S.lit.has(e.dataset.c) ? 3.4 * s : box[2] < 500 || S.onpick ? 2.2 * s : 0);
   }
-  const r = svg.clientWidth > 700 ? 36 : 22;
-  for (const e of halo.children) e.setAttribute('r', r * s);
 }
 
 function zoom(to) {
@@ -83,15 +76,15 @@ function paint() {
     for (const e of parts[c]) {
       if (e.tagName === 'path') {
         const g = S.lit.has(c) ? top : land;
-        if (e.parentNode !== g) g.append(e);
+        const picked = c === S.now && !S.onpick;
+        if (e.parentNode !== g || (picked && g.lastChild !== e)) g.append(e);
       }
       e.classList.toggle('on', S.lit.has(c));
       e.classList.toggle('now', c === S.now && !S.onpick);
     }
   }
-  halo.replaceChildren();
-  for (const c of S.lit) make('circle', { cx: WORLD.cen[c][0], cy: WORLD.cen[c][1], fill: 'url(#glow)' }, halo);
   $('n').textContent = S.lit.size;
+  $('bar').style.width = `${Math.min(100, (S.lit.size / $('bar').dataset.total) * 100)}%`;
   size();
   $('lit').replaceChildren(...order().map((c) => word(N[c], c === S.now, () => show(c))));
 }
@@ -116,7 +109,7 @@ function show(code) {
     for (const [name, path] of f.essays) {
       const a = document.createElement('a');
       a.href = `${base}${path}/`;
-      a.textContent = `读${name}`;
+      a.textContent = `读${name}篇`;
       row.append(a);
     }
   }
@@ -133,11 +126,6 @@ function views() {
     ...Object.keys(WORLD.views).map((v) => word(v, v === view, () => { view = v; views(); zoom(WORLD.views[v]); })),
   );
 }
-
-const strip = $('strip');
-const move = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: 'smooth' });
-$('prev').onclick = () => move(-1);
-$('next').onclick = () => move(1);
 
 views();
 show('US');
