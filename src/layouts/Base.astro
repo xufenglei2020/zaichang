@@ -1,8 +1,5 @@
 ---
-import '@fontsource-variable/source-serif-4/wght.css';
-import '@fontsource-variable/source-serif-4/wght-italic.css';
-import '@fontsource/noto-serif-sc/chinese-simplified-400.css';
-import '@fontsource/noto-serif-sc/chinese-simplified-500.css';
+import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import '../styles/global.css';
 import { site } from '../site.config';
 import { withBase } from '../lib/paths';
@@ -13,9 +10,10 @@ interface Props {
   description?: string;
   ogTitle?: string;
   ogImage?: string;
+  home?: boolean;
 }
 
-const { title, description = site.description, ogTitle, ogImage: ogImageProp } = Astro.props;
+const { title, description = site.description, ogTitle, ogImage: ogImageProp, home = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.subtitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
@@ -53,30 +51,39 @@ if (!ogImage) {
     <meta name="twitter:card" content="summary_large_image" />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
   </head>
-  <body>
+  <body data-base={base} class:list={{ home }}>
     <a class="skip" href="#content">{site.skipToContent}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        {
-          path === '/' ? (
-            <span class="wordmark" aria-hidden="true"></span>
-          ) : (
-            <a class="wordmark" href={withBase('/')}>{site.title}</a>
-          )
-        }
+        <a class="wordmark" href={withBase('/')}>{home ? site.author : site.title}</a>
         <nav class="nav" aria-label="栏目">
-          <a href={withBase('/')} aria-current={path === '/' ? 'page' : undefined}>{site.navIndex}</a>
-          <a href={withBase('/about')} aria-current={path === '/about' ? 'page' : undefined}>{site.navAbout}</a>
+          {
+            home ? (
+              <>
+                <a href="#who">我是谁</a>
+                <a href="#vision">愿景</a>
+                <a href="#pick">推荐</a>
+                <a href="#cities">城市</a>
+                <a href="#photos">照片</a>
+              </>
+            ) : (
+              <>
+                <a href={withBase('/')}>{site.navIndex}</a>
+                <a href={withBase('/about')} aria-current={path === '/about' ? 'page' : undefined}>{site.navAbout}</a>
+              </>
+            )
+          }
         </nav>
       </div>
     </header>
     <main id="content" class="site-main">
-      <div class="wrap">
-        <slot />
-      </div>
+      {home ? <slot /> : <div class="wrap"><slot /></div>}
     </main>
     <footer class="site-footer">
-      <div class="wrap">{site.title}</div>
+      <div class="wrap">
+        <span class="seal" aria-hidden="true">行走<br />观照</span>
+        <span>{site.title}{home && <small>地图为示意，不代表对边界的任何立场</small>}</span>
+      </div>
     </footer>
   </body>
 </html>

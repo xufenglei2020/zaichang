@@ -4,7 +4,7 @@ city: 华盛顿
 cityEn: Washington
 country: 美国
 date: 2026-08-11
-trip: 公干。抽出一天，走 Capitol Hill。
+trip: 抽出一天，走 Capitol Hill。
 excerpt: 民主不是一个答案。它是一套让权力彼此制约、让争论能够持续的安排。
 status: published
 cover: /images/2026-washington/01-jefferson-bust.jpg

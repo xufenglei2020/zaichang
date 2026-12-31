@@ -1,35 +1,158 @@
 ---
 import Base from '../layouts/Base.astro';
-import EntryRow from '../components/EntryRow.astro';
-import { site } from '../site.config';
-import { getPublishedEntries, groupByYear } from '../lib/journal';
+import Ridge from '../components/Ridge.astro';
+import '../styles/home.css';
+import { withBase } from '../lib/paths';
+import { getPublishedEntries, entryHref } from '../lib/journal';
 
 const entries = await getPublishedEntries();
-const years = groupByYear(entries);
+const covers: Record<string, [string, string]> = {
+  纽约: ['atlas-cathedral', '夜色里的阿特拉斯雕像，身后是圣帕特里克大教堂'],
+  华盛顿: ['capitol', '蓝天下的美国国会大厦'],
+  斯坦福: ['memorial-church-night', '夜里亮着灯的斯坦福纪念教堂'],
+};
+const img = (name: string) => withBase(`/images/home/${name}.jpg`);
+const picture = (entry: (typeof entries)[number]) => {
+  const own = covers[entry.data.city];
+  if (own) return { src: img(own[0]), alt: own[1] };
+  return entry.data.cover ? { src: withBase(entry.data.cover), alt: entry.data.city } : undefined;
+};
+const year = [
+  ['一月', '斯坦福', '夜里只亮一面墙'],
+  ['八月', '硅谷', '技术的加速，与优雅的慢'],
+  ['八月', '华盛顿', '权力如何被约束'],
+  ['八月', '纽约', '欲望、创伤和光'],
+  ['九月', '北欧', '自然、公共生活与社会信任'],
+  ['九月', '伦敦', '帝国、议会与制度传统'],
+  ['九月', '剑桥', '科学、教育与信仰'],
+  ['十月', '巴黎', '革命、共和国、宗教与艺术'],
+  ['十月', '马德里', '王权、宗教与生命力'],
+  ['十月', '法兰克福', '流动、制度与历史记忆'],
+];
+const album = [
+  ['reading-room', '国会图书馆主阅览室', '知识被建成可以坐下来的圆。', '华盛顿'],
+  ['oculus', 'Oculus 车站的白色肋骨', '白色的肋骨通向天空。', '纽约'],
+  ['911-pool', '九一一纪念池', '水向下走。中央那口井，站在边上也不见底。', '纽约'],
+  ['sphere', '带着裂痕的铜球', '裂开的球体仍站着。树在旁边重新长。', '纽约'],
+  ['arcade', '斯坦福砂岩回廊', '券一直收到光里。没有岔路。', '斯坦福'],
+  ['top-of-the-rock-park', '夜里的曼哈顿与中央公园', '灯火围着一块黑暗。那块黑暗是公园。', '纽约'],
+  ['library-lion', '纽约公共图书馆门前的石狮', '知识和交通灯在同一条街上。', '纽约'],
+  ['jefferson-memorial', '杰斐逊纪念堂内部', '圆顶下那句对思想暴政的敌意。', '华盛顿'],
+  ['burghers-of-calais', '罗丹的加莱市民群像', '一座城的命运，压在还没有走出去的那一步上。', '斯坦福'],
+];
 ---
 
-<Base>
-  <header class="masthead">
-    <h1>{site.title}</h1>
-    <p class="subtitle">{site.subtitle}</p>
-  </header>
+<Base home>
+  <section class="sky">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="scene">
+      <div class="title">
+        <h1>行走与观照</h1>
+        <p>二十年，走过六十个国家<br />去过的地方<br />都在这张地图上亮着灯</p>
+      </div>
+      <div class="atlas">
+        <svg id="map" role="group" aria-label="世界足迹地图，亮着的是去过的国家"></svg>
+        <div class="under">
+          <p>已点亮 <b id="n">22</b> 处，其余正在补录</p>
+          <div class="words" id="views" aria-label="放大某个区域"></div>
+        </div>
+      </div>
+    </div>
+    <Ridge />
+  </section>
 
-  {
-    entries.length === 0 ? (
-      <p class="empty">{site.empty}</p>
-    ) : (
-      years.map(({ year, entries: yearEntries }) => (
-        <section class="year-block" aria-labelledby={`y-${year}`}>
-          <h2 class="year-label" id={`y-${year}`}>{year}</h2>
-          <ol class="entry-list">
-            {yearEntries.map((entry) => (
-              <li>
-                <EntryRow entry={entry} all={entries} />
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))
-    )
-  }
+  <section class="place" aria-label="点亮的地方">
+    <div id="card" aria-live="polite"></div>
+    <div class="words" id="lit" aria-label="已点亮的国家"></div>
+  </section>
+
+  <section class="leaf" id="who">
+    <h2>我是谁</h2>
+    <div>
+      <p class="lead">我是 Richard，一个在世界各地行走，认真观察文明与自身的人。我不想证明自己去过多少地方，更想说清楚我看见了什么。</p>
+      <ul class="vows">
+        <li>不证明见多识广</li><li>不急于给城市下结论</li><li>不把复杂历史简化成赞美或批判</li><li>始终把宏大文明带回普通人的生命</li>
+      </ul>
+      <p><a href={withBase('/about')}>读完整的创刊词</a></p>
+    </div>
+  </section>
+
+  <section class="leaf" id="doing">
+    <h2>我在做什么</h2>
+    <div class="three">
+      <div><h3>行走</h3><p>去不同的城市，用脚步走进它的街道、教堂、博物馆和普通人的日常。</p></div>
+      <div><h3>拍照</h3><p>把当时看见的光、建筑和人留下来。</p></div>
+      <div><h3>记录与思考</h3><p>写《行走与观照》，留下走过的城市，和那些还没有答案的问题。</p></div>
+    </div>
+  </section>
+
+  <section class="dusk" id="vision">
+    <img src={img('statue-of-liberty')} alt="暮色里的自由女神像，一艘渡轮从它面前驶过" loading="lazy" />
+    <div>
+      <h2>我的愿景</h2>
+      <p>把二十年走过的路，变成一张点亮的地图。每一盏灯背后，都有一个具体的地方、一些普通人，和一次被改变的想法。</p>
+      <p>愿看到它的人，也能多懂一点世界，多看清一点自己。</p>
+    </div>
+  </section>
+
+  <section class="leaf" id="pick">
+    <h2>我的推荐</h2>
+    <div class="pick">
+      <dl>
+        <div><dt>纽约</dt><dd>看自由与秩序。灯火围着一块黑暗，那块黑暗是公园。</dd></div>
+        <div><dt>华盛顿</dt><dd>看权力与制度。图书馆、最高法院、国会，是走路就能到的距离。</dd></div>
+        <div><dt>巴黎</dt><dd>看艺术与无常。同一座教堂，每一刻的光都不一样。</dd></div>
+      </dl>
+      <div class="ask">
+        <h3>一种走法</h3><p>先看见，再解释；<br />先感受，再归纳。</p>
+        <h3>一个问题</h3><p>在一座城市里，是哪一个人、哪一件小事，让你愿意修改来之前的想法？</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="cities">
+    <h2>城市篇章</h2>
+    <div class="essays">
+      {entries.map((entry) => {
+        const p = picture(entry);
+        return (
+          <a href={entryHref(entry, entries)}>
+            {p && <img src={p.src} alt={p.alt} loading="lazy" />}
+            <div><h3>{entry.data.title}</h3><p>{entry.data.excerpt}</p></div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="night" id="think">
+    <div class="in">
+      <article>
+        <h2>剑桥</h2>
+        <p>走在剑桥，常常会遇到一些很熟悉的名字。它们原本在课本里，到了这里，却与一扇门、一座院子、一棵树联系起来。那些改变了世界认识的人，也曾在这样的地方读书、思考、走路。</p>
+        <p>三一学院门前，那棵被称作“牛顿苹果树”的树，比想象中小。枝叶伸在阳光里，身后是古老的石墙和教堂的彩窗。如果不知道它的来历，大概会很平常地从旁边走过。</p>
+        <p>想到苹果的落下与月亮的运行，竟然可以被放在同一套规律中理解，仍然会觉得惊奇。许多事情因为太熟悉，很容易被略过。有人却停下来问为什么，并且愿意花很多年追究下去。</p>
+      </article>
+      <div class="verses">
+        <blockquote>念头如影像<br />心如镜子</blockquote>
+        <blockquote>人是目的<br /><span>AI</span> 是手段</blockquote>
+        <blockquote>世界经过我时<br />在我的生命中留下了什么</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="year">
+    <h2>这一年的路</h2>
+    <ol class="year">{year.map(([m, c, t]) => <li><time>{m}</time><b>{c}</b><span>{t}</span></li>)}</ol>
+  </section>
+
+  <section class="album" id="photos">
+    <div class="bar"><h2>照片</h2><div><button id="prev" type="button">前一张</button><button id="next" type="button">后一张</button></div></div>
+    <div class="strip" id="strip" tabindex="0" role="group" aria-label="照片，可左右滑动">
+      {album.map(([f, alt, text, city]) => <figure><img src={img(f)} alt={alt} loading="lazy" width="1200" height="675" /><figcaption>{text}<span>{city}</span></figcaption></figure>)}
+    </div>
+  </section>
+
+  <p class="wish">愿每一次抵达，不只是抵达一个地方；<br />愿每一次观看，都减少一分成见，增加一分理解；<br />愿行走世界的过程，也成为放下执着、回归清明的过程。</p>
 </Base>
+<script src="../scripts/map.js"></script>
